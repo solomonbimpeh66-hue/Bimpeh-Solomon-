@@ -10,7 +10,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ParentalControlsScreen(onNavigateBack: () -> Unit) {
+fun ParentalControlsScreen(viewModel: MathGameViewModel, onNavigateBack: () -> Unit) {
+    val score by viewModel.score.collectAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -21,7 +22,7 @@ fun ParentalControlsScreen(onNavigateBack: () -> Unit) {
     ) {
         Text(text = "Parental Controls", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = "Monitor progress and set limits here.", style = MaterialTheme.typography.bodyLarge)
+        Text(text = "Current child score: $score", style = MaterialTheme.typography.bodyLarge)
         Button(onClick = onNavigateBack, modifier = Modifier.padding(top = 16.dp).testTag("back_to_game_button")) {
             Text("Back to Game")
         }

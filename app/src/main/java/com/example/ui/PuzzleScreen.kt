@@ -17,7 +17,10 @@ import com.example.ui.theme.BorderColor
 import com.example.ui.theme.LightBlue
 
 @Composable
-fun PuzzleScreen(onNavigateToParental: () -> Unit) {
+fun PuzzleScreen(viewModel: MathGameViewModel, onNavigateToParental: () -> Unit) {
+    val puzzle by viewModel.puzzle.collectAsState()
+    val score by viewModel.score.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -27,6 +30,7 @@ fun PuzzleScreen(onNavigateToParental: () -> Unit) {
     ) {
         // Simple Header Placeholder to match design
         Text(text = "Math Explorer", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
+        Text(text = "Score: $score", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(16.dp))
 
         // Main Card
@@ -39,26 +43,25 @@ fun PuzzleScreen(onNavigateToParental: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(text = "The Big Count!", style = MaterialTheme.typography.headlineMedium)
-            Text(text = "How many apples do you see?", style = MaterialTheme.typography.bodyMedium)
+            Text(text = "How much is ${puzzle.question}?", style = MaterialTheme.typography.bodyMedium)
             
             Spacer(modifier = Modifier.height(24.dp))
             
             // Grid of buttons
-            val buttons = listOf("3", "5", "8", "2")
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier.height(200.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(buttons.size) { index ->
+                items(puzzle.options.size) { index ->
                     Button(
-                        onClick = { /* Handle click */ },
+                        onClick = { viewModel.submitAnswer(puzzle.options[index]) },
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = LightBlue),
                         modifier = Modifier.fillMaxWidth().height(80.dp)
                     ) {
-                        Text(text = buttons[index], style = MaterialTheme.typography.headlineLarge)
+                        Text(text = puzzle.options[index].toString(), style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
             }
